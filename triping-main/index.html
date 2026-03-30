@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN SECTION -->
+<div id="loginSection" class="login-section">
+    <div class="login-container">
+        <h2><i class="fas fa-sign-in-alt"></i> Login / Register</h2>
+        <div class="login-form">
+            <input type="email" id="loginEmail" placeholder="Email Address" class="form-input">
+            <input type="password" id="loginPassword" placeholder="Password (min 6 characters)" class="form-input">
+            <button type="button" id="loginBtn" onclick="handleLogin()" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <div class="login-divider"><span>or</span></div>
+        </div>
+        <div id="authMessage" class="auth-message"></div>
+        <div class="login-help-text">
+            <p>New user?<a href="authentication.html" class="link-btn">Click Register</a> </p>
+        </div>
+        <div class="login-contact-hint">
+            <p class="login-contact-title"><i class="fas fa-address-card"></i> Contact</p>
+            <a id="loginContactEmail" class="login-contact-link" href="#">email</a>
+            <span class="login-contact-sep">·</span>
+            <a id="loginContactPhone" class="login-contact-link" href="#">phone</a>
+        </div>
+    </div>
+</div>
+
+<!-- APP SECTION (Hidden until logged in) -->
+<div id="appSection" style="display:none;">
+
+<header class="header">
+    <div class="header-content">
+        <div class="header-top">
+            <h1><i class="fas fa-car"></i> Vehicle Management System</h1>
+            <button onclick="handleLogout()" class="btn btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+        <p class="subtitle">Manage your fleet with ease</p>
+        <p id="userEmail" class="user-email"></p>
+    </div>
+</header>
+
+<div class="tabs-container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('vehicle')" data-tab="vehicle"><i class="fas fa-truck"></i> Vehicle Input</button>
+        <button class="tab-btn" onclick="showTab('driver')" data-tab="driver"><i class="fas fa-user-tie"></i> Driver Input</button>
+        <button class="tab-btn" onclick="showTab('trip')" data-tab="trip"><i class="fas fa-map-location-dot"></i> Trip Records</button>
+        <button class="tab-btn" onclick="showTab('contact')" data-tab="contact"><i class="fas fa-address-book"></i> Contact</button>
+        <button class="tab-btn" onclick="showTab('viewTrips')" data-tab="viewTrips"> <i class="fas fa-list"></i> View Trips</button>
+    </div>
+</div>
+
+<!-- VEHICLE -->
+<div id="vehicle" class="tab-content active">
+    <div class="form-container">
+        <h2><i class="fas fa-truck"></i> Vehicle Input</h2>
+        <div class="form-group">
+            <input type="text" id="vname" placeholder="Vehicle Name" class="form-input">
+            <select id="vtype" class="form-input">
+                <option value="">Select Vehicle Type</option>
+                <option value="car">Car</option>
+                <option value="bus">Bus</option>
+                <option value="bike">Bike</option>
+                <option value="van">Van</option>
+                <option value="auto">Auto</option>
+            </select>
+            <button onclick="addVehicle()" class="btn btn-primary"><i class="fas fa-save"></i> Save Vehicle</button>
+        </div>
+        <div id="vehicleList" class="list-container"></div>
+    </div>
+</div>
+
+<!-- DRIVER -->
+<div id="driver" class="tab-content">
+    <div class="form-container">
+        <h2><i class="fas fa-user-tie"></i> Driver Input</h2>
+        <div class="form-group">
+            <input type="text" id="dname" placeholder="Driver Name" class="form-input">
+            <input type="text" id="dlicense" placeholder="License Number" class="form-input">
+            <button onclick="addDriver()" class="btn btn-primary"><i class="fas fa-save"></i> Save Driver</button>
+        </div>
+        <div id="driverList" class="list-container"></div>
+    </div>
+</div>
+
+<!-- TRIP -->
+<div id="trip" class="tab-content">
+    <div class="form-container form-container-trip">
+        <h2><i class="fas fa-map-location-dot"></i> Trip Records</h2>
+        <div class="form-group">
+            <div class="form-field">
+                <label class="form-label" for="tripVehicle">Vehicle ID</label>
+                <input type="text" id="tripVehicle" placeholder="e.g. vehicle UUID or plate ID" class="form-input" autocomplete="off">
+            </div>
+            <div class="form-field">
+                <label class="form-label" for="tripDriver">Driver name</label>
+                <input type="text" id="tripDriver" placeholder="Driver name" class="form-input" autocomplete="name">
+            </div>
+            <div class="form-row-two">
+                <div class="form-field">
+                    <label class="form-label" for="tripFrom">Route from</label>
+                    <input type="text" id="tripFrom" placeholder="Starting location" class="form-input">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="tripTo">Route to</label>
+                    <input type="text" id="tripTo" placeholder="Destination" class="form-input">
+                </div>
+            </div>
+            <div class="form-row-two">
+                <div class="form-field">
+                    <label class="form-label" for="tripDistance">Distance travelled</label>
+                    <input type="number" id="tripDistance" placeholder="e.g. 120.5 (km or miles)" class="form-input" min="0" step="any">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="tripFuel">Fuel consumption</label>
+                    <input type="number" id="tripFuel" placeholder="e.g. 8.2 (liters or gallons)" class="form-input" min="0" step="any">
+                </div>
+            </div>
+            <button type="button" onclick="addTrip()" class="btn btn-primary"><i class="fas fa-save"></i> Save Trip</button>
+        </div>
+        <div id="tripList" class="list-container"></div>
+        
+        <!-- SAVED TRIP RECORDS SECTION -->
+        <div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #e0e0e0;">
+            <h3 style="margin-bottom: 20px; color: #667eea;"><i class="fas fa-bookmark"></i> My Saved Trip Records</h3>
+            <p style="color: #666; font-size: 0.95em; margin-bottom: 15px;">Your trips recorded with your account</p>
+            <div id="savedTripListInTrip" style="display: none;"></div>
+            <div id="savedTripListInTripEmpty" style="display: none; text-align: center; color: #999; padding: 40px 20px;">
+                <p>No saved trips yet. Start recording your trips!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="tab-content">
+    <div class="form-container form-container-wide">
+        <h2><i class="fas fa-address-book"></i> Contact details</h2>
+        <div class="contact-layout">
+            <div class="contact-details-card">
+                <h3 class="contact-card-title">Fleet support</h3>
+                <ul class="contact-detail-list">
+                    <li>
+                        <span class="contact-detail-icon"><i class="fas fa-envelope"></i></span>
+                        <div>
+                            <span class="contact-detail-label">Email</span>
+                            <a id="contactDisplayEmail" href="#" class="contact-detail-value">—</a>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="contact-detail-icon"><i class="fas fa-phone"></i></span>
+                        <div>
+                            <span class="contact-detail-label">Phone</span>
+                            <a id="contactDisplayPhone" href="#" class="contact-detail-value">—</a>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="contact-detail-icon"><i class="fas fa-location-dot"></i></span>
+                        <div>
+                            <span class="contact-detail-label">Address</span>
+                            <span id="contactDisplayAddress" class="contact-detail-value contact-detail-text">—</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="contact-detail-icon"><i class="fas fa-clock"></i></span>
+                        <div>
+                            <span class="contact-detail-label">Hours</span>
+                            <span id="contactDisplayHours" class="contact-detail-value contact-detail-text">—</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="contact-form-card">
+                <h3 class="contact-card-title">Send a message</h3>
+                <div class="form-group">
+                    <input type="text" id="contactName" class="form-input" placeholder="Your name" autocomplete="name">
+                    <input type="email" id="contactEmail" class="form-input" placeholder="Your email" autocomplete="email">
+                    <input type="text" id="contactSubject" class="form-input" placeholder="Subject">
+                    <textarea id="contactMessage" class="form-input form-textarea" rows="5" placeholder="How can we help?"></textarea>
+                    <button type="button" id="contactSubmitBtn" onclick="submitContactMessage()" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send message</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="viewTrips" class="tab-content">
+    <div class="form-container">
+        <h2>Saved Trip Records</h2>
+        <div id="viewTripList"></div>
+    </div>
+</div>
+<div id="savedTrips" class="tab-content">
+    <div class="form-container">
+        <h2><i class="fas fa-bookmark"></i> My Saved Trips</h2>
+        <p style="color: #666; font-size: 0.95em; margin-bottom: 20px;">Showing trips recorded with your account</p>
+        <div id="savedTripList"></div>
+    </div>
+</div>
+
+</div> <!-- End of appSection -->
+
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

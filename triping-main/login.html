@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Vehicle Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN SECTION -->
+<div id="loginSection" class="login-section">
+    <div class="login-container">
+        <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+        <div class="login-form">
+            <input type="email" id="loginEmail" placeholder="Email Address" class="form-input">
+            <input type="password" id="loginPassword" placeholder="Password" class="form-input">
+            <button type="button" onclick="handleLogin()" class="btn btn-primary">
+             Login
+           </button>
+            <div class="login-divider"><span>or</span></div>
+            <button type="button" id="googleLoginBtn" onclick="handleGoogleLogin()" class="btn btn-google" aria-label="Continue with Google">
+                <i class="fab fa-google"></i> Continue with Google
+            </button>
+        </div>
+        <div id="authMessage" class="auth-message"></div>
+        <div class="login-help-text">
+            <p>New user? <a href="authentication.html" class="link-btn">Click register</a></p>
+        </div>
+        <div class="login-contact-hint">
+            <p class="login-contact-title"><i class="fas fa-address-card"></i> Contact</p>
+            <a id="loginContactEmail" class="login-contact-link" href="#">email</a>
+            <span class="login-contact-sep">·</span>
+            <a id="loginContactPhone" class="login-contact-link" href="#">phone</a>
+        </div>
+    </div>
+</div>
+
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="login.js"></script>
+
+</body>
+</html>
